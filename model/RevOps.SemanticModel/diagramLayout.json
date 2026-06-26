@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 34.666666666666742,
         "y": 0
       },
       "nodes": [
         {
           "location": {
             "x": 128.33333333333334,
-            "y": 261.33333333333337
+            "y": 267.33333333333337
           },
           "nodeIndex": "accounts",
           "nodeLineageTag": "dfa45b14-ab7d-41ce-aeea-ca5d4e38eb85",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 1339,
-            "y": 779.66666666666674
+            "y": 785.66666666666674
           },
           "nodeIndex": "reps",
           "nodeLineageTag": "28e0b006-d762-4b92-ae64-d7bcc3a14ac8",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 579.66666666666663,
-            "y": 12
+            "y": 18
           },
           "nodeIndex": "products",
           "nodeLineageTag": "c1b66adf-3f39-4699-8f37-99fbd01dfb97",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 578.66666666666663,
-            "y": 550.00000000000011
+            "y": 556.00000000000011
           },
           "nodeIndex": "opportunities",
           "nodeLineageTag": "ccdd1ec0-3700-42de-96f6-fa91f434b614",
@@ -63,10 +63,22 @@
         {
           "location": {
             "x": 1064.3333333333333,
-            "y": 38.333333333333336
+            "y": 44.333333333333336
           },
           "nodeIndex": "activities",
           "nodeLineageTag": "f02b2a5c-c2f2-4da1-b646-0be410c8172e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1494.6666666666667,
+            "y": 401.83333333333337
+          },
+          "nodeIndex": "DimDate",
           "size": {
             "height": 200,
             "width": 234

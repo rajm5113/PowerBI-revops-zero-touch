@@ -1,0 +1,112 @@
+table DimDate
+	lineageTag: ddd29215-1d7a-4b33-8b25-3e0fa88085b7
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 7a371c91-a599-4559-92fc-1ea927c7a86c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 71c05ab8-6d55-4cb3-8446-38aee00a6b8b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 16d9c700-c806-4458-830a-9c61d04876a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		lineageTag: 37589904-6e9a-49d3-8776-b7e64cb0fb28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 96dc5f60-cbc0-4338-8f14-b8b0129aa645
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 7ba69ab8-07f2-4212-8419-e68c409625cb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: dd9c9093-45f2-409f-b50a-b53e452ba914
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 75d99464-c900-434e-98a8-5b4aed413ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		lineageTag: 365b7f9c-cd23-4e3b-bb70-49e2eeb0b57d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day of Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aac64bfa-99fc-43eb-b707-9ffeeb237fe8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				VAR MinDate = DATE(2021, 1, 1)
+				VAR MaxDate = DATE(2026, 12, 31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(MinDate, MaxDate),
+				    "Year",          YEAR([Date]),
+				    "Quarter",       "Q" & QUARTER([Date]),
+				    "Year Quarter",  YEAR([Date]) & "-Q" & QUARTER([Date]),
+				    "Month Number",  MONTH([Date]),
+				    "Month",         FORMAT([Date], "MMM"),
+				    "Year Month",    FORMAT([Date], "YYYY-MM"),
+				    "Day",           DAY([Date]),
+				    "Day of Week",   FORMAT([Date], "ddd"),
+				    "Is Weekend",    WEEKDAY([Date], 2) > 5
+				)
+
+	annotation PBI_Id = 8a7210f91d06463c895b19fdc721783a
+
