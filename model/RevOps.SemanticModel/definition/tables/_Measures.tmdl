@@ -26,6 +26,18 @@ table _Measures
 	measure 'Closed Won ARR' = CALCULATE(SUM(opportunities[amount]), opportunities[is_won] = TRUE())
 		formatString: $#,##0
 
+	measure 'Avg Deal Size' = DIVIDE([Closed Won ARR], [Won Opps])
+		formatString: $#,##0
+
+	measure 'Avg Sales Cycle' = AVERAGEX(FILTER(opportunities, opportunities[is_won] = TRUE()), DATEDIFF(opportunities[created_date], opportunities[close_date], DAY))
+		formatString: 0
+
+	measure 'Quota Attainment' = DIVIDE([Closed Won ARR], SUM(reps[annual_quota]))
+		formatString: 0.0%
+
+	measure 'Pipeline Coverage' = DIVIDE([Open Pipeline], SUM(reps[annual_quota]))
+		formatString: 0.0
+
 	column Value
 		lineageTag: bdf6c136-b084-434b-ad82-078704f0f17c
 		isNameInferred
