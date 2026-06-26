@@ -19,3 +19,11 @@ relationship AutoDetected_8f041dfe-ecd2-48d1-b7f3-13bd371b067f
 	fromColumn: activities.opp_id
 	toColumn: opportunities.opp_id
 
+relationship DimDate_opportunities_closeDate
+	fromColumn: opportunities.close_date
+	toColumn: DimDate.Date
+
+relationship DimDate_activities_activityDate
+	fromColumn: activities.activity_date
+	toColumn: DimDate.Date
+
