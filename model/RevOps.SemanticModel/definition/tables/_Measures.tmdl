@@ -17,6 +17,15 @@ table _Measures
 		formatString: 0.0%
 		lineageTag: d374ee6f-d5b1-45ca-9cda-cb941ac2227a
 
+	measure 'Open Pipeline' = CALCULATE(SUM(opportunities[amount]), opportunities[is_closed] = FALSE())
+		formatString: $#,##0
+
+	measure 'Weighted Pipeline (Forecast)' = SUMX(FILTER(opportunities, opportunities[is_closed] = FALSE()), opportunities[amount] * opportunities[stage_probability])
+		formatString: $#,##0
+
+	measure 'Closed Won ARR' = CALCULATE(SUM(opportunities[amount]), opportunities[is_won] = TRUE())
+		formatString: $#,##0
+
 	column Value
 		lineageTag: bdf6c136-b084-434b-ad82-078704f0f17c
 		isNameInferred
