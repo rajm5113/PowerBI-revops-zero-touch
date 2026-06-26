@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RevOps"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bb0a588e-8282-4436-adc9-81f44ec60eaa"
+  }
+}

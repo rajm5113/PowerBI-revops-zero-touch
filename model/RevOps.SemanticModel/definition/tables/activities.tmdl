@@ -1,0 +1,63 @@
+table activities
+	lineageTag: f02b2a5c-c2f2-4da1-b646-0be410c8172e
+
+	column activity_id
+		dataType: string
+		lineageTag: a4676202-aeed-46d8-a65d-b8ed1b2fd5f1
+		summarizeBy: none
+		sourceColumn: activity_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column opp_id
+		dataType: string
+		lineageTag: 6b159459-c7fd-42b4-b90a-73700dc29386
+		summarizeBy: none
+		sourceColumn: opp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rep_id
+		dataType: string
+		lineageTag: 1d4ada4d-728d-4455-becb-103e2a109984
+		summarizeBy: none
+		sourceColumn: rep_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 0760471b-6de2-4348-b310-4a443d3b11d4
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6a075801-1691-4d78-96f6-28b128fdbca6
+		summarizeBy: none
+		sourceColumn: activity_date
+
+		variation Variation
+			isDefault
+			relationship: e8b50874-6ce9-4092-9497-ecae6091c695
+			defaultHierarchy: LocalDateTable_1a1ab653-c982-47ff-81ba-4a2616d22a80.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition activities = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Movie\PowerBI(Automation)\revops-zero-touch\data\activities.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"activity_id", type text}, {"opp_id", type text}, {"rep_id", type text}, {"type", type text}, {"activity_date", type date}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

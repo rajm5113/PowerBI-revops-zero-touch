@@ -1,0 +1,125 @@
+table opportunities
+	lineageTag: ccdd1ec0-3700-42de-96f6-fa91f434b614
+
+	column opp_id
+		dataType: string
+		lineageTag: 9ddc2d72-4a8b-41d0-a09b-0bac81bdefc6
+		summarizeBy: none
+		sourceColumn: opp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: string
+		lineageTag: 429f61ab-a750-4c38-a5b1-dc0ee8a912a5
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rep_id
+		dataType: string
+		lineageTag: bf3068c6-5f83-423f-a988-76b111ae8e17
+		summarizeBy: none
+		sourceColumn: rep_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 71781cd4-dfdd-4de1-94af-a38dd48439b2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba607239-8f87-4c0b-9a13-0d7372a6be3a
+		summarizeBy: none
+		sourceColumn: created_date
+
+		variation Variation
+			isDefault
+			relationship: 14bc1cc9-c2e2-43bc-8221-9824352c20e0
+			defaultHierarchy: LocalDateTable_71d170a1-9fa1-4e0e-9a47-0da23fe7ce06.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column close_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b0c8368-7b68-4c48-ac9c-5bced8dba979
+		summarizeBy: none
+		sourceColumn: close_date
+
+		variation Variation
+			isDefault
+			relationship: 886d0878-f2b0-4738-8935-7f0ab837cc8b
+			defaultHierarchy: LocalDateTable_554ebcfb-88a1-4fbf-b8aa-ba15bca87813.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stage
+		dataType: string
+		lineageTag: 6a19a7b6-b376-4273-99ce-d1f84d312204
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 98fe69ab-b9ed-4a73-a2b7-7d78c05f7c31
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_won
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 93e8afb8-99b9-482e-a63b-e6ee758a1ea7
+		summarizeBy: none
+		sourceColumn: is_won
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_closed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3adb660c-9cb5-49fc-825a-7f3bdead41e5
+		summarizeBy: none
+		sourceColumn: is_closed
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage_probability
+		dataType: double
+		lineageTag: 81cff1fc-b194-4cb1-a88f-d982f6da2451
+		summarizeBy: sum
+		sourceColumn: stage_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition opportunities = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Movie\PowerBI(Automation)\revops-zero-touch\data\opportunities.csv"), [Delimiter = ",", Columns = 11, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"opp_id", type text}, {"account_id", type text}, {"rep_id", type text}, {"product_id", type text}, {"created_date", type date}, {"close_date", type date}, {"stage", type text}, {"amount", type number}, {"is_won", type logical}, {"is_closed", type logical}, {"stage_probability", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

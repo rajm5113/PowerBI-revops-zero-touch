@@ -1,0 +1,71 @@
+table accounts
+	lineageTag: dfa45b14-ab7d-41ce-aeea-ca5d4e38eb85
+
+	column account_id
+		dataType: string
+		lineageTag: 2dc283ce-bc54-47f7-a7d1-233ad1fa92c7
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 868bb7ec-ce4a-41d2-a10c-6de07ba96ceb
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: 2f5430e0-acd8-4a90-a663-08274f76d7e7
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: dd3efb7a-0ab3-4aae-8987-c574d5ab323b
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ef4e602a-2a7f-4834-8db1-9f6dace83566
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2e71cc52-55a1-4e09-9815-aa4f9d9c26a9
+		summarizeBy: none
+		sourceColumn: created_date
+
+		variation Variation
+			isDefault
+			relationship: 4fde1f2b-9db0-4fa6-826b-73342b32feac
+			defaultHierarchy: LocalDateTable_c8f95a8d-26bd-4908-9d80-1f71b21b74fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition accounts = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Movie\PowerBI(Automation)\revops-zero-touch\data\accounts.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"account_id", type text}, {"name", type text}, {"industry", type text}, {"segment", type text}, {"region", type text}, {"created_date", type date}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

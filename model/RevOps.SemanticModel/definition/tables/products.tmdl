@@ -1,0 +1,49 @@
+table products
+	lineageTag: c1b66adf-3f39-4699-8f37-99fbd01dfb97
+
+	column product_id
+		dataType: string
+		lineageTag: 2bea1047-fa42-4f81-b6dd-62b63390cdeb
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: a40c4370-0e74-4a55-aa70-a96f87c4ce91
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fa4767a-a39e-447d-9a53-d1b21f4d7cf8
+		summarizeBy: none
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column recurring
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a2e1a8b2-5a9b-4774-8678-efd98cc2c91c
+		summarizeBy: none
+		sourceColumn: recurring
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Movie\PowerBI(Automation)\revops-zero-touch\data\products.csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"product_id", type text}, {"name", type text}, {"list_price", Int64.Type}, {"recurring", type logical}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
