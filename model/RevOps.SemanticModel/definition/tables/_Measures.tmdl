@@ -38,6 +38,24 @@ table _Measures
 	measure 'Pipeline Coverage' = DIVIDE([Open Pipeline], SUM(reps[annual_quota]))
 		formatString: 0.0
 
+	measure 'Qualified Opps' = CALCULATE([Opp Count], opportunities[is_closed] = FALSE(), opportunities[stage_probability] >= 0.25)
+		formatString: #,##0
+
+	measure 'Pipeline Velocity' = DIVIDE([Qualified Opps] * [Win Rate] * [Avg Deal Size], [Avg Sales Cycle])
+		formatString: $#,##0
+
+	measure 'Rep Leaderboard Rank' = RANKX(ALL(reps[name]), [Closed Won ARR], , DESC)
+		formatString: 0
+
+	measure 'Activities on Won Deals' = CALCULATE(COUNTROWS(activities), USERELATIONSHIP(activities[opp_id], opportunities[opp_id]), opportunities[is_won] = TRUE())
+		formatString: #,##0
+
+	measure 'Activities per Won Deal' = DIVIDE([Activities on Won Deals], [Won Opps])
+		formatString: 0.0
+
+	measure 'Gap to Quota' = ([Closed Won ARR] + [Weighted Pipeline (Forecast)]) - SUM(reps[annual_quota])
+		formatString: $#,##0
+
 	column Value
 		lineageTag: bdf6c136-b084-434b-ad82-078704f0f17c
 		isNameInferred
