@@ -1,0 +1,28 @@
+table _Measures
+	lineageTag: 15b9d663-ef26-467d-be0c-157b16d5506e
+
+	measure 'Opp Count' = COUNTROWS(opportunities)
+		formatString: #,##0
+		lineageTag: b4c7c225-8b58-4874-82dc-7fe6d1ab0b29
+
+	measure 'Closed Opps' = CALCULATE([Opp Count], opportunities[is_closed] = TRUE())
+		formatString: #,##0
+		lineageTag: db81991f-1c72-4132-8488-18e74c41b21d
+
+	measure 'Won Opps' = CALCULATE([Opp Count], opportunities[is_won] = TRUE())
+		formatString: #,##0
+		lineageTag: cbb578e0-e91c-4987-9eb3-7c5f4014c911
+
+	measure 'Win Rate' = DIVIDE([Won Opps], [Closed Opps])
+		formatString: 0.0%
+		lineageTag: d374ee6f-d5b1-45ca-9cda-cb941ac2227a
+
+	column Value
+		lineageTag: bdf6c136-b084-434b-ad82-078704f0f17c
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {BLANK()}
+

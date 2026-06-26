@@ -18,6 +18,7 @@ ref table products
 ref table opportunities
 ref table activities
 ref table DimDate
+ref table _Measures
 
 ref cultureInfo en-IN
 
