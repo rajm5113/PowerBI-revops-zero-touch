@@ -1,23 +1,3 @@
-relationship 4fde1f2b-9db0-4fa6-826b-73342b32feac
-	joinOnDateBehavior: datePartOnly
-	fromColumn: accounts.created_date
-	toColumn: LocalDateTable_c8f95a8d-26bd-4908-9d80-1f71b21b74fb.Date
-
-relationship 5975672e-6be6-4493-b16b-8d87b442f62d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: reps.hire_date
-	toColumn: LocalDateTable_801c2a8d-eb17-4e5a-a0c2-3db31d034892.Date
-
-relationship 14bc1cc9-c2e2-43bc-8221-9824352c20e0
-	joinOnDateBehavior: datePartOnly
-	fromColumn: opportunities.created_date
-	toColumn: LocalDateTable_71d170a1-9fa1-4e0e-9a47-0da23fe7ce06.Date
-
-relationship 886d0878-f2b0-4738-8935-7f0ab837cc8b
-	joinOnDateBehavior: datePartOnly
-	fromColumn: opportunities.close_date
-	toColumn: LocalDateTable_554ebcfb-88a1-4fbf-b8aa-ba15bca87813.Date
-
 relationship AutoDetected_e0862a20-4de6-406f-a7aa-7094ef4f5d73
 	fromColumn: opportunities.account_id
 	toColumn: accounts.account_id
@@ -29,11 +9,6 @@ relationship AutoDetected_ad4103a9-be80-4c75-bcb6-bb114c339039
 relationship AutoDetected_a38488d3-cf10-488f-a064-d7a794c4e564
 	fromColumn: opportunities.product_id
 	toColumn: products.product_id
-
-relationship e8b50874-6ce9-4092-9497-ecae6091c695
-	joinOnDateBehavior: datePartOnly
-	fromColumn: activities.activity_date
-	toColumn: LocalDateTable_1a1ab653-c982-47ff-81ba-4a2616d22a80.Date
 
 relationship AutoDetected_116c64ce-19ae-4f75-8717-f5665052764b
 	fromColumn: activities.rep_id

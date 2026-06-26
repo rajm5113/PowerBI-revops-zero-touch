@@ -40,11 +40,6 @@ table activities
 		summarizeBy: none
 		sourceColumn: activity_date
 
-		variation Variation
-			isDefault
-			relationship: e8b50874-6ce9-4092-9497-ecae6091c695
-			defaultHierarchy: LocalDateTable_1a1ab653-c982-47ff-81ba-4a2616d22a80.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

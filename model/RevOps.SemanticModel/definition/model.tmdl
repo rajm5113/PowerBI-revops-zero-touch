@@ -6,23 +6,17 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["accounts","reps","products","opportunities","activities"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table accounts
-ref table DateTableTemplate_d2fa9cab-59c2-4fd4-be8b-0d3152bf64cc
-ref table LocalDateTable_c8f95a8d-26bd-4908-9d80-1f71b21b74fb
 ref table reps
-ref table LocalDateTable_801c2a8d-eb17-4e5a-a0c2-3db31d034892
 ref table products
 ref table opportunities
-ref table LocalDateTable_71d170a1-9fa1-4e0e-9a47-0da23fe7ce06
-ref table LocalDateTable_554ebcfb-88a1-4fbf-b8aa-ba15bca87813
 ref table activities
-ref table LocalDateTable_1a1ab653-c982-47ff-81ba-4a2616d22a80
 
 ref cultureInfo en-IN
 

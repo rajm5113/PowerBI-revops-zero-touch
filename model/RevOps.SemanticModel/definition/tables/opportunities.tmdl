@@ -40,11 +40,6 @@ table opportunities
 		summarizeBy: none
 		sourceColumn: created_date
 
-		variation Variation
-			isDefault
-			relationship: 14bc1cc9-c2e2-43bc-8221-9824352c20e0
-			defaultHierarchy: LocalDateTable_71d170a1-9fa1-4e0e-9a47-0da23fe7ce06.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -55,11 +50,6 @@ table opportunities
 		lineageTag: 3b0c8368-7b68-4c48-ac9c-5bced8dba979
 		summarizeBy: none
 		sourceColumn: close_date
-
-		variation Variation
-			isDefault
-			relationship: 886d0878-f2b0-4738-8935-7f0ab837cc8b
-			defaultHierarchy: LocalDateTable_554ebcfb-88a1-4fbf-b8aa-ba15bca87813.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

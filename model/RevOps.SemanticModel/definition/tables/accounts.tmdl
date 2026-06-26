@@ -48,11 +48,6 @@ table accounts
 		summarizeBy: none
 		sourceColumn: created_date
 
-		variation Variation
-			isDefault
-			relationship: 4fde1f2b-9db0-4fa6-826b-73342b32feac
-			defaultHierarchy: LocalDateTable_c8f95a8d-26bd-4908-9d80-1f71b21b74fb.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

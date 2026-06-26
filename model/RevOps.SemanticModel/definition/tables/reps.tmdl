@@ -40,11 +40,6 @@ table reps
 		summarizeBy: none
 		sourceColumn: hire_date
 
-		variation Variation
-			isDefault
-			relationship: 5975672e-6be6-4493-b16b-8d87b442f62d
-			defaultHierarchy: LocalDateTable_801c2a8d-eb17-4e5a-a0c2-3db31d034892.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
