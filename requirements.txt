@@ -1,0 +1,11 @@
+# RevOps capstone — Python dependencies
+# Rebuild this project's toolbox with:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# faker   — generates realistic fake names, companies, dates
+# pandas  — in-code spreadsheet that organizes data into tables
+# pyarrow — saves tables in the efficient Parquet format Fabric likes
+
+faker==40.23.0
+pandas==3.0.3
+pyarrow==24.0.0
